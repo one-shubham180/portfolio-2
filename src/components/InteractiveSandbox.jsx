@@ -166,7 +166,6 @@ export default function InteractiveSandbox() {
                         <span className="toggle-sub">Eliminates ad-hoc execution plan compilation overhead</span>
                       </div>
                       <div className="custom-switch">
-                        <input type="checkbox" checked={useStoredProc} onChange={() => {}} readOnly />
                         <span className="switch-slider" />
                       </div>
                     </div>
@@ -177,7 +176,6 @@ export default function InteractiveSandbox() {
                         <span className="toggle-sub">B-Tree index on (DistrictID, GameCategory) with Included columns</span>
                       </div>
                       <div className="custom-switch">
-                        <input type="checkbox" checked={useIndexing} onChange={() => {}} readOnly />
                         <span className="switch-slider" />
                       </div>
                     </div>
@@ -188,7 +186,6 @@ export default function InteractiveSandbox() {
                         <span className="toggle-sub">Serves hot lookup dictionaries instantly from RAM</span>
                       </div>
                       <div className="custom-switch">
-                        <input type="checkbox" checked={useMemoryCache} onChange={() => {}} readOnly />
                         <span className="switch-slider" />
                       </div>
                     </div>
