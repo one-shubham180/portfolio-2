@@ -94,6 +94,41 @@ const services = [
 export default function App() {
   const [activeSection, setActiveSection] = useState('top')
   const [selectedProjectForModal, setSelectedProjectForModal] = useState(null)
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme-preference') || 'system'
+    }
+    return 'system'
+  })
+
+  // Apply theme to document and sync with OS system preference when needed
+  useEffect(() => {
+    const applyTheme = (pref) => {
+      const root = document.documentElement
+      let effectiveTheme = pref
+      if (pref === 'system') {
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        effectiveTheme = isDark ? 'dark' : 'light'
+      }
+      if (effectiveTheme === 'light') {
+        root.setAttribute('data-theme', 'light')
+      } else {
+        root.removeAttribute('data-theme')
+      }
+    }
+
+    applyTheme(theme)
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('theme-preference', theme)
+    }
+
+    if (theme === 'system') {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+      const handleChange = () => applyTheme('system')
+      mediaQuery.addEventListener('change', handleChange)
+      return () => mediaQuery.removeEventListener('change', handleChange)
+    }
+  }, [theme])
 
   // Track active scroll section for dynamic navbar highlight
   useEffect(() => {
@@ -119,7 +154,7 @@ export default function App() {
   return (
     <div className="app-cyber-shell">
       {/* Glassmorphic Navigation */}
-      <Navbar activeSection={activeSection} profile={profile} />
+      <Navbar activeSection={activeSection} profile={profile} theme={theme} onChangeTheme={setTheme} />
 
       {/* Main Content Sections */}
       <main className="main-content">

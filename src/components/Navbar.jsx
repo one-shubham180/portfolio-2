@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { FolderKanban, Code2, BriefcaseBusiness, Mail, ArrowUpRight, Download, Menu, X, Sparkles } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import ThemeToggle from './ThemeToggle'
 
-export default function Navbar({ activeSection }) {
+export default function Navbar({ activeSection, theme, onChangeTheme }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -60,6 +61,7 @@ export default function Navbar({ activeSection }) {
 
         {/* Desktop Actions */}
         <div className="navbar-actions">
+          {onChangeTheme && <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} />}
           <a
             href="https://github.com/shubham-s-patel"
             target="_blank"
@@ -135,6 +137,7 @@ export default function Navbar({ activeSection }) {
             })}
           </ul>
           <div className="mobile-drawer-footer">
+            {onChangeTheme && <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} isMobile={true} />}
             <a
               href="/Shubham_Patel_Resume.pdf"
               target="_blank"
