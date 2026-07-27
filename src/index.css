@@ -648,6 +648,76 @@ body {
   overflow: hidden;
 }
 
+/* Subtle Dotted Background Pattern */
+.hero-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0) 90%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0) 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="light"] .hero-dot-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+/* Scroll Indicator Animation */
+.scroll-indicator-wrapper {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 20;
+  opacity: 0.6;
+  transition: opacity 300ms ease;
+}
+
+.scroll-indicator-wrapper:hover {
+  opacity: 1;
+}
+
+.scroll-indicator-pill {
+  width: 24px;
+  height: 40px;
+  border: 2px solid var(--text-muted);
+  border-radius: 999px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+
+.scroll-indicator-dot {
+  width: 4px;
+  height: 6px;
+  background-color: var(--neon-cyan);
+  border-radius: 999px;
+  animation: scroll-drop 1.8s cubic-bezier(0.15, 0.41, 0.69, 0.94) infinite;
+}
+
+@keyframes scroll-drop {
+  0% { transform: translateY(0); opacity: 1; height: 6px; }
+  40% { height: 12px; }
+  80% { transform: translateY(16px); opacity: 0; height: 6px; }
+  100% { transform: translateY(0); opacity: 0; height: 6px; }
+}
+
+.scroll-indicator-text {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
 /* Ambient background orbs — softened */
 .hero-glow-orb {
   position: absolute;
@@ -905,7 +975,14 @@ body {
   max-width: 300px;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 24px;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  animation: morphing-blob 8s ease-in-out infinite alternate;
+}
+
+@keyframes morphing-blob {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
 }
 
 /* Metrics Bottom Grid */
@@ -960,9 +1037,6 @@ body {
   .hero-container-split {
     grid-template-columns: minmax(0, 1fr);
     gap: 48px;
-  }
-  .hero-visual-column {
-    order: -1;
   }
   .hero-profile-visual {
     max-width: 320px;

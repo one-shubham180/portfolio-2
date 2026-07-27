@@ -31,9 +31,10 @@ const scaleIn = (delay = 0) => ({
 export default function HeroSection({ metrics }) {
   return (
     <section className="hero-section" id="top">
-      {/* Background Ambient Orbs */}
+      {/* Background Ambient Orbs & Grid */}
       <div className="hero-glow-orb orb-primary" />
       <div className="hero-glow-orb orb-secondary" />
+      <div className="hero-dot-grid" />
 
       <div className="section-container hero-container-split">
         {/* Left Column — Typography & Value Prop */}
@@ -124,7 +125,7 @@ export default function HeroSection({ metrics }) {
             {/* Organic gradient mesh background */}
             <div className="gradient-mesh" />
             <img
-              src="/shubham.jpeg"
+              src="/shubham.jpeg?v=2"
               alt="Shubham Patel"
               className="hero-profile-img"
             />
@@ -148,6 +149,19 @@ export default function HeroSection({ metrics }) {
           ))}
         </motion.div>
       </div>
+
+      {/* Animated Scroll Indicator */}
+      <motion.div
+        className="scroll-indicator-wrapper"
+        variants={fadeUp(0.8)}
+        initial="hidden"
+        animate="visible"
+      >
+        <div className="scroll-indicator-pill">
+          <div className="scroll-indicator-dot" />
+        </div>
+        <span className="scroll-indicator-text">Scroll</span>
+      </motion.div>
     </section>
   )
 }
