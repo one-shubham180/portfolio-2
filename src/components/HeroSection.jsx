@@ -1,137 +1,152 @@
-import { ArrowUpRight, Download, Terminal, ShieldCheck, Cpu, Database, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
-import heroImage from '../assets/hero.png'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, Sparkles } from 'lucide-react'
 
-export default function HeroSection({ profile, metrics }) {
+/* Staggered fade-in-up animation variants */
+const fadeUp = (delay = 0) => ({
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      delay,
+      ease: [0.25, 0.1, 0.25, 1],
+    },
+  },
+})
+
+const scaleIn = (delay = 0) => ({
+  hidden: { opacity: 0, scale: 0.94 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.8,
+      delay,
+      ease: [0.25, 0.1, 0.25, 1],
+    },
+  },
+})
+
+export default function HeroSection({ metrics }) {
   return (
-    <section className="hero-cyber-section" id="top">
-      {/* Background Ambient Glows */}
+    <section className="hero-section" id="top">
+      {/* Background Ambient Orbs */}
       <div className="hero-glow-orb orb-primary" />
       <div className="hero-glow-orb orb-secondary" />
-      <div className="hero-grid-overlay" />
 
       <div className="section-container hero-container-split">
-        {/* Left Side: Dynamic Copy & CTAs */}
+        {/* Left Column — Typography & Value Prop */}
         <div className="hero-copy-column">
-          <div className="hero-status-pill">
-            <span className="live-dot" />
-            <span className="pill-text">AVAILABLE FOR FULL-TIME & HIGH-IMPACT FREELANCE BUILDS</span>
-          </div>
+          {/* Subtle availability badge */}
+          <motion.div
+            className="hero-status-badge"
+            variants={fadeUp(0)}
+            initial="hidden"
+            animate="visible"
+          >
+            <span className="status-dot" />
+            <span className="status-text">Available for full-time & freelance</span>
+          </motion.div>
 
-          <h1 className="hero-main-title">
-            Shubham <span className="text-gradient-cyan">Patel</span>
-          </h1>
+          {/* Clean, bold heading — single solid color */}
+          <motion.h1
+            className="hero-heading"
+            variants={fadeUp(0.1)}
+            initial="hidden"
+            animate="visible"
+          >
+            Shubham Patel
+          </motion.h1>
 
-          <div className="hero-role-wrapper">
-            <span className="role-badge">Full-Stack .NET Developer</span>
-            <span className="role-separator">//</span>
-            <span className="role-sub">3+ Years Building Production Platforms</span>
-          </div>
+          {/* Simple role subtitle */}
+          <motion.p
+            className="hero-subtitle"
+            variants={fadeUp(0.18)}
+            initial="hidden"
+            animate="visible"
+          >
+            Full-Stack .NET Developer · 3+ Years Building Production Platforms
+          </motion.p>
 
-          <p className="hero-description">
-            I engineer reliable, high-concurrency web applications for government and enterprise scale. Combining robust <strong>ASP.NET Core/MVC backends</strong>, hyper-optimized <strong>SQL Server databases</strong>, and responsive <strong>React/Angular frontends</strong> that survive real production traffic.
-          </p>
+          {/* Shortened description — room to breathe */}
+          <motion.p
+            className="hero-description"
+            variants={fadeUp(0.26)}
+            initial="hidden"
+            animate="visible"
+          >
+            I engineer reliable, high-concurrency web applications for government and
+            enterprise scale — combining robust .NET backends, optimized SQL databases,
+            and responsive modern frontends.
+          </motion.p>
 
-          {/* Key Engineering Pillars Chips */}
-          <div className="hero-pillar-chips">
-            <span className="pillar-chip">
-              <Database size={15} className="text-cyan" />
-              <span>SQL Query Tuning (-40% Latency)</span>
-            </span>
-            <span className="pillar-chip">
-              <Cpu size={15} className="text-purple" />
-              <span>1M+ Active National Users</span>
-            </span>
-            <span className="pillar-chip">
-              <ShieldCheck size={15} className="text-green" />
-              <span>Aadhaar & DigiLocker Integrations</span>
-            </span>
-          </div>
+          {/* Minimalist inline stat list */}
+          <motion.div
+            className="hero-stat-list"
+            variants={fadeUp(0.34)}
+            initial="hidden"
+            animate="visible"
+          >
+            <span>SQL Tuning (-40% Latency)</span>
+            <span className="stat-divider">•</span>
+            <span>1M+ Active Users</span>
+            <span className="stat-divider">•</span>
+            <span>Aadhaar & DigiLocker</span>
+          </motion.div>
 
-          {/* Action Buttons */}
-          <div className="hero-cta-group">
-            <a href="#sandbox" className="btn-primary-lg glowing-btn">
-              <Sparkles size={18} />
+          {/* CTA Buttons with visual hierarchy */}
+          <motion.div
+            className="hero-cta-group"
+            variants={fadeUp(0.42)}
+            initial="hidden"
+            animate="visible"
+          >
+            <a href="#sandbox" className="btn-hero-primary">
+              <Sparkles size={17} />
               <span>Test My Architecture Live</span>
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={17} />
             </a>
-            <a href="#work" className="btn-secondary-lg">
-              <Terminal size={18} />
+            <a href="#work" className="btn-hero-ghost">
               <span>Explore Selected Work</span>
             </a>
-          </div>
-
-          {/* Quick Contact Strip */}
-          <div className="hero-contact-strip">
-            <a href={`mailto:${profile.email}`} className="contact-strip-link" title="Send Email">
-              <Mail size={15} className="text-cyan" />
-              <span>{profile.email}</span>
-            </a>
-            <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="contact-strip-link" title="Call">
-              <Phone size={15} className="text-green" />
-              <span>{profile.phone}</span>
-            </a>
-            <span className="contact-strip-location">
-              <MapPin size={15} className="text-purple" />
-              <span>{profile.location}</span>
-            </span>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Right Side: Futuristic Hologram / Card Preview */}
-        <div className="hero-visual-column">
-          <div className="hero-visual-card">
-            <div className="card-top-header">
-              <div className="card-dots">
-                <span className="dot dot-red" />
-                <span className="dot dot-yellow" />
-                <span className="dot dot-green" />
-              </div>
-              <span className="card-title-label">SYS_ENGINEER // PROFILE_OVERVIEW</span>
-            </div>
-
-            <div className="card-visual-body">
-              <div className="profile-image-frame">
-                <img src="/shubham.jpeg" alt="Shubham Patel" className="profile-hero-img" />
-                <div className="frame-corner corner-tl" />
-                <div className="frame-corner corner-tr" />
-                <div className="frame-corner corner-bl" />
-                <div className="frame-corner corner-br" />
-              </div>
-
-              <div className="card-stats-list">
-                <div className="mini-stat">
-                  <span className="mini-stat-label">Core Tech</span>
-                  <strong className="mini-stat-val text-cyan">.NET Core 8 / SQL Server</strong>
-                </div>
-                <div className="mini-stat">
-                  <span className="mini-stat-label">Current Role</span>
-                  <strong className="mini-stat-val">Software Dev @ Technosys</strong>
-                </div>
-                <div className="mini-stat">
-                  <span className="mini-stat-label">Latency Optimization</span>
-                  <strong className="mini-stat-val text-green">-40% Average Cut</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="card-bottom-bar">
-              <span className="live-status-txt">⚡ 99.9% Production Infrastructure Reliability</span>
-            </div>
+        {/* Right Column — Clean Profile Visual */}
+        <motion.div
+          className="hero-visual-column"
+          variants={scaleIn(0.5)}
+          initial="hidden"
+          animate="visible"
+        >
+          <div className="hero-profile-visual">
+            {/* Organic gradient mesh background */}
+            <div className="gradient-mesh" />
+            <img
+              src="/shubham.jpeg"
+              alt="Shubham Patel"
+              className="hero-profile-img"
+            />
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Metrics Row Bottom Banner */}
+      {/* Metrics Row */}
       <div className="section-container">
-        <div className="hero-metrics-grid">
-          {metrics.map((m, idx) => (
+        <motion.div
+          className="hero-metrics-grid"
+          variants={fadeUp(0.6)}
+          initial="hidden"
+          animate="visible"
+        >
+          {metrics.map((m) => (
             <div className="hero-metric-box" key={m.label}>
-              <div className="metric-glow-bg" />
-              <strong className="metric-num text-gradient-cyan">{m.value}</strong>
+              <strong className="metric-num">{m.value}</strong>
               <span className="metric-lbl">{m.label}</span>
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

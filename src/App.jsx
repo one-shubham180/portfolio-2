@@ -154,11 +154,11 @@ export default function App() {
   return (
     <div className="app-cyber-shell">
       {/* Glassmorphic Navigation */}
-      <Navbar activeSection={activeSection} profile={profile} theme={theme} onChangeTheme={setTheme} />
+      <Navbar activeSection={activeSection} theme={theme} onChangeTheme={setTheme} />
 
       {/* Main Content Sections */}
       <main className="main-content">
-        <HeroSection profile={profile} metrics={metrics} />
+        <HeroSection metrics={metrics} />
         
         <InteractiveSandbox />
 
