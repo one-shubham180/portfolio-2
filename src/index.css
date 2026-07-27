@@ -385,6 +385,19 @@ body {
 }
 
 /* Mobile Drawer */
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 40;
+}
+
+html[data-theme="light"] .mobile-drawer-overlay {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .mobile-drawer {
   position: fixed;
   top: 76px;

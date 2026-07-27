@@ -16,6 +16,17 @@ export default function Navbar({ activeSection, theme, onChangeTheme }) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
   const navItems = [
     { label: 'Work', href: '#work', icon: FolderKanban },
     { label: 'Skills', href: '#skills', icon: Code2 },
@@ -72,8 +83,17 @@ export default function Navbar({ activeSection, theme, onChangeTheme }) {
       {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            className="mobile-drawer"
+          <>
+            <motion.div
+              className="mobile-drawer-overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMenuOpen(false)}
+            />
+            <motion.div
+              className="mobile-drawer"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -134,6 +154,7 @@ export default function Navbar({ activeSection, theme, onChangeTheme }) {
               </div>
             </div>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>
