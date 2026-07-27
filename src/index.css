@@ -199,23 +199,26 @@ body {
 }
 
 /* ==========================================================================
-   1. NAVBAR — MINIMAL FLOATING BAR
+   1. NAVBAR — SLEEK SPLIT NAVIGATION
    ========================================================================== */
 .navbar-wrapper {
   position: fixed;
-  top: 16px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 50;
   width: 100%;
-  max-width: 100%;
-  padding: 0 clamp(16px, 4vw, 32px);
-  box-sizing: border-box;
-  transition: top 300ms ease;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: all 300ms ease;
 }
 
 .navbar-wrapper.scrolled {
-  top: 10px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border-glass);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-glass {
@@ -225,19 +228,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px clamp(16px, 3vw, 28px);
-  border: 1px solid var(--border-glass);
-  border-radius: 999px;
-  background: var(--bg-glass);
-  backdrop-filter: blur(24px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 16px clamp(20px, 4vw, 32px);
   box-sizing: border-box;
-  transition: border-color 300ms ease, box-shadow 300ms ease;
-}
-
-.navbar-wrapper.scrolled .navbar-glass {
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
 /* Clean Logo Mark */
@@ -249,7 +241,20 @@ body {
   text-decoration: none;
   letter-spacing: -0.02em;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   transition: opacity 200ms ease;
+}
+
+.navbar-logo::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
 }
 
 .navbar-logo:hover {
@@ -259,48 +264,69 @@ body {
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 24px;
   list-style: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .nav-item {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 20px;
-  border-radius: 999px;
   color: var(--text-muted);
   font-weight: 500;
   font-size: 0.9rem;
   text-decoration: none;
-  transition: color 200ms ease, background 200ms ease;
+  padding: 4px 0;
+  transition: color 200ms ease;
 }
 
 .nav-item:hover {
   color: var(--text-main);
-  background: var(--nav-hover-bg);
 }
 
 .nav-item.active {
-  color: var(--neon-cyan);
+  color: var(--text-main);
 }
 
 .nav-active-indicator {
   position: absolute;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   height: 2px;
   background: var(--neon-cyan);
-  border-radius: 4px;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
 }
 
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+
+.btn-nav-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  transition: all 200ms ease;
+}
+
+.btn-nav-outline:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 242, 254, 0.05);
+  transform: translateY(-1px);
 }
 
 .btn-primary-sm {

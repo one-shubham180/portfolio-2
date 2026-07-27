@@ -52,7 +52,7 @@ export default function Navbar({ activeSection, theme, onChangeTheme }) {
         {/* Desktop Actions — Theme + Single CTA */}
         <div className="navbar-actions">
           {onChangeTheme && <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} />}
-          <a href="#contact" className="btn-primary-sm">
+          <a href="#contact" className="btn-nav-outline">
             <span>Hire Me</span>
             <ArrowUpRight size={15} />
           </a>
