@@ -18,12 +18,15 @@ export default function Navbar({ activeSection, theme, onChangeTheme }) {
 
   useEffect(() => {
     if (menuOpen) {
-      document.body.style.overflow = 'hidden'
+      document.body.classList.add('no-scroll')
+      document.documentElement.classList.add('no-scroll')
     } else {
-      document.body.style.overflow = ''
+      document.body.classList.remove('no-scroll')
+      document.documentElement.classList.remove('no-scroll')
     }
     return () => {
-      document.body.style.overflow = ''
+      document.body.classList.remove('no-scroll')
+      document.documentElement.classList.remove('no-scroll')
     }
   }, [menuOpen])
 
@@ -127,7 +130,7 @@ export default function Navbar({ activeSection, theme, onChangeTheme }) {
             <div className="mobile-drawer-footer">
               {onChangeTheme && <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} isMobile={true} />}
               <a
-                href="/Shubham_Patel_Resume.pdf"
+                href={`/Shubham_Patel_Resume.pdf?v=${Date.now()}`}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-secondary-full"
